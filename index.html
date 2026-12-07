@@ -387,8 +387,8 @@
         definition = { text: clean(normalized.text, "definition", "释义") };
       }
     }
-    if (!aliases2.length && !definition.text) {
-      errors.aliases ||= "别名或释义至少填写一项";
+    if (!definition.text) {
+      errors.definition ||= "释义必填";
     }
     const value = {
       id: text(input.id),
@@ -3091,7 +3091,7 @@
     function show(errors = {}) {
       if (closed || committed) return;
       const fieldError = key => errors[key] ? `<p class="error" role="alert">${esc(errors[key])}</p>` : "";
-      dialog(original ? "编辑词条" : "新增词条", "", `<form id="entry-form"><div class="entry-id-property"><span class="muted">词条 ID</span><span>${esc(original?.id || "保存后自动生成")}</span></div>${expectedKb ? `<p class="scope-summary">${esc(scope)}</p><p class="help editor-kb-help">词条权限继承当前知识库。</p>` : ""}<div class="field"><div class="name-label-line"><label for="edit-name">规范名 <span class="required">*</span></label><span id="duplicate-hint" class="duplicate-text" role="status" hidden>${esc(scope)}下已有重名词条，请确认是否需要重复添加</span></div><input id="edit-name" value="${esc(draft.name)}" maxlength="32767" placeholder="输入正式名称或编码">${fieldError("name")}</div><div class="field alias-field"><label for="alias-input">别名 <span class="muted small">选填</span></label><div class="alias-editor">${draft.aliases.map((value,i)=>`<span class="alias-chip">${esc(value)}<button type="button" data-remove-alias="${i}" aria-label="移除别名 ${esc(value)}">×</button></span>`).join("")}<input id="alias-input" value="${esc(pendingAlias)}" placeholder="添加惯用叫法，回车确认" maxlength="32767"></div>${fieldError("aliases")}<p class="help">别名或释义填写一项即可。</p></div><div class="field"><label for="edit-definition">释义 <span class="muted small">选填</span></label><textarea id="edit-definition" placeholder="用一句话说明这个词条的含义">${esc(draft.definition.text)}</textarea>${fieldError("definition")}</div></form>`, `<button id="editor-cancel">取消</button><button id="editor-submit" class="primary">${original ? "保存" : "新增"}</button>`);
+      dialog(original ? "编辑词条" : "新增词条", "", `<form id="entry-form"><div class="entry-id-property"><span class="muted">词条 ID</span><span>${esc(original?.id || "保存后自动生成")}</span></div>${expectedKb ? `<p class="scope-summary">${esc(scope)}</p><p class="help editor-kb-help">词条权限继承当前知识库。</p>` : ""}<div class="field"><div class="name-label-line"><label for="edit-name">规范名 <span class="required">*</span></label><span id="duplicate-hint" class="duplicate-text" role="status" hidden>${esc(scope)}下已有重名词条，请确认是否需要重复添加</span></div><input id="edit-name" value="${esc(draft.name)}" maxlength="32767" placeholder="输入正式名称或编码">${fieldError("name")}</div><div class="field alias-field"><label for="alias-input">别名 <span class="muted small">选填</span></label><div class="alias-editor">${draft.aliases.map((value,i)=>`<span class="alias-chip">${esc(value)}<button type="button" data-remove-alias="${i}" aria-label="移除别名 ${esc(value)}">×</button></span>`).join("")}<input id="alias-input" value="${esc(pendingAlias)}" placeholder="添加惯用叫法，回车确认" maxlength="32767"></div>${fieldError("aliases")}</div><div class="field"><label for="edit-definition">释义 <span class="required">*</span></label><textarea id="edit-definition" placeholder="用一句话说明这个词条的含义">${esc(draft.definition.text)}</textarea>${fieldError("definition")}</div></form>`, `<button id="editor-cancel">取消</button><button id="editor-submit" class="primary">${original ? "保存" : "新增"}</button>`);
       dialogDismiss = close;
       $("#editor-cancel").onclick = close;
       $("#editor-submit").onclick = submit;
