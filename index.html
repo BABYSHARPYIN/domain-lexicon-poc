@@ -80,7 +80,8 @@
   }
   const TERM_EXPORT_HEADERS = Object.freeze(["词条ID", "规范名", "别名", "释义", "词库类型", "知识库ID"]);
   const TERM_IMPORT_HEADERS = Object.freeze(["重名属性策略", "规范名", "别名", "释义"]);
-  const IMPORT_STRATEGIES = Object.freeze(["新增", "更新"]);
+  const IMPORT_STRATEGIES = Object.freeze(["新增", "跳过"]);
+  const TERM_IMPORT_TEMPLATE_B64 = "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";
   var xlsxLoader = null;
   function ensureXlsx() {
     if (globalThis.XLSX) return Promise.resolve(globalThis.XLSX);
@@ -161,20 +162,26 @@
     return IMPORT_STRATEGIES.includes(value) ? value : null;
   }
   function buildImportTemplateMatrix(libraryType) {
-    const sampleName = libraryType === "organization" ? "示例全局规范名" : "示例知识库规范名";
     return [
       [...TERM_IMPORT_HEADERS],
-      ["新增", sampleName, "别名甲\n别名乙", "示例释义"],
-      ["更新", "已有规范名", "更新后的别名", "更新后的释义"]
+      ["新增", "OKR", "目标和关键结果", "以目标和可衡量的关键结果对齐团队工作的管理方法。\nObjectives and key results: a method for aligning teams around goals and measurable outcomes."],
+      ["跳过", "KPI", "关键绩效指标", "用于衡量工作成果与目标达成情况的关键指标。\n\nKey performance indicators used to measure outcomes against agreed objectives."]
     ];
   }
   async function downloadImportTemplate(libraryType) {
-    const XLSX = await ensureXlsx();
-    const sheet = XLSX.utils.aoa_to_sheet(buildImportTemplateMatrix(libraryType));
-    const book = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(book, sheet, "词条导入");
     const filename = libraryType === "organization" ? "全局词条导入模板.xlsx" : "知识库词条导入模板.xlsx";
-    XLSX.writeFile(book, filename);
+    const binary = atob(TERM_IMPORT_TEMPLATE_B64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    const blob = new Blob([bytes], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = filename;
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    URL.revokeObjectURL(url);
   }
   function sheetRowsToObjects(matrix) {
     if (!matrix || !matrix.length) return [];
@@ -196,7 +203,7 @@
   function planImportRow(row, libraryType, kbId, entries2, bases = BASES) {
     const strategy = parseImportStrategy(rowCell(row, "重名属性策略", "策略"));
     if (!strategy) {
-      return { ok: false, reason: "重名属性策略须为「新增」或「更新」" };
+      return { ok: false, reason: "重名属性策略须为「新增」或「跳过」" };
     }
     const parsed = importEntryFromRow({
       ...row,
@@ -216,30 +223,25 @@
     if (strategy === "新增") {
       return { ok: true, action: "create", strategy, draft, matches };
     }
-    if (matches.length === 0) {
-      return { ok: false, reason: "更新未命中重名词条", strategy, draft, matches };
+    // 跳过：当前导入范围内已有相同规范名则跳过不落库；无重名则新建。
+    if (matches.length >= 1) {
+      return { ok: true, action: "skip", strategy, draft, matches };
     }
-    if (matches.length > 1) {
-      return { ok: false, reason: `更新命中 ${matches.length} 条重名词条，无法唯一确定`, strategy, draft, matches };
-    }
-    const target = matches[0];
-    // 规范名与知识库范围按导入维度保持不变；仅更新别名与释义。
-    const after = {
-      ...cloneEntry(target),
-      aliases: draft.aliases,
-      definition: { text: draft.definition.text }
-    };
-    return { ok: true, action: "update", strategy, draft: after, target, matches };
+    return { ok: true, action: "create", strategy, draft, matches };
   }
   function applyBatchImport(rows, { libraryType, kbId, entries2, account, bases = BASES, now = () => new Date().toISOString() }) {
     const created = [];
-    const updated = [];
+    const skipped = [];
     const failures = [];
     const working = entries2.map((entry) => cloneEntry(entry));
     for (const item of rows) {
       const plan = planImportRow(item.row, libraryType, kbId, working, bases);
       if (!plan.ok) {
         failures.push({ rowNumber: item.rowNumber, reason: plan.reason, name: text(item.row?.["规范名"] || item.row?.name || "") });
+        continue;
+      }
+      if (plan.action === "skip") {
+        skipped.push({ rowNumber: item.rowNumber, name: plan.draft.name, strategy: plan.strategy });
         continue;
       }
       if (plan.action === "create") {
@@ -253,22 +255,9 @@
         };
         working.push(after);
         created.push(after);
-      } else {
-        const after = {
-          ...cloneEntry(plan.draft),
-          updatedAt: now(),
-          updatedBy: account || ""
-        };
-        const index = working.findIndex((entry) => entry.id === plan.target.id);
-        if (index < 0) {
-          failures.push({ rowNumber: item.rowNumber, reason: "更新目标已不存在", name: plan.draft.name });
-          continue;
-        }
-        working[index] = after;
-        updated.push(after);
       }
     }
-    return { entries: working, created, updated, failures };
+    return { entries: working, created, skipped, failures };
   }
   async function readImportFile(file) {
     const XLSX = await ensureXlsx();
@@ -292,7 +281,7 @@
     dialog(
       "批量导入",
       scopeLabel,
-      `<p class="import-help">通过 Excel 按「重名属性策略」批量新增或更新词条。策略仅支持「新增」「更新」；更新按规范名在${esc(scopeLabel)}内匹配，未命中或多命中时该行失败且不落库。</p><div class="import-file-row"><button type="button" id="import-download-template">下载导入模板</button><input id="import-file" type="file" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel"></div><div id="import-result" class="import-result" hidden></div>`,
+      `<p class="import-help">通过 Excel 按「重名属性策略」批量导入词条。策略仅支持「新增」「跳过」；跳过按规范名在${esc(scopeLabel)}内匹配，已有重名则跳过该行不落库，无重名则新建。</p><div class="import-file-row"><button type="button" id="import-download-template">下载导入模板</button><input id="import-file" type="file" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel"></div><div id="import-result" class="import-result" hidden></div>`,
       `<button id="import-cancel">取消</button><button id="import-submit" class="primary">开始导入</button>`,
       true
     );
@@ -300,7 +289,7 @@
     const showResult = (payload) => {
       resultBox.hidden = false;
       const failItems = payload.failures.map((item) => `<li>第 ${item.rowNumber} 行${item.name ? `（${esc(item.name)}）` : ""}：${esc(item.reason)}</li>`).join("");
-      resultBox.innerHTML = `<p>成功新增 ${payload.created.length} 条，成功更新 ${payload.updated.length} 条，失败 ${payload.failures.length} 行。</p>${failItems ? `<ul>${failItems}</ul>` : ""}`;
+      resultBox.innerHTML = `<p>成功新增 ${payload.created.length} 条，跳过 ${payload.skipped.length} 条，失败 ${payload.failures.length} 行。</p>${failItems ? `<ul>${failItems}</ul>` : ""}`;
     };
     $("#import-download-template").onclick = async () => {
       try {
@@ -336,8 +325,8 @@
         showResult(payload);
         if (expectedKb && $("#kb-associated-terms")) renderKbTerms(expectedKb);
         else if (!expectedKb) render();
-        if (payload.created.length || payload.updated.length) {
-          toast(`导入完成：新增 ${payload.created.length}，更新 ${payload.updated.length}`);
+        if (payload.created.length || payload.skipped.length) {
+          toast(`导入完成：新增 ${payload.created.length}，跳过 ${payload.skipped.length}`);
         } else if (payload.failures.length) {
           toast("导入未成功写入任何词条");
         }
